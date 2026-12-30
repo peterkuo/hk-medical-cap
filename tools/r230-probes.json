@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "hk-medical-cap",
+  "probeCount": 18,
+  "probes": [
+    { "id": "amountInput", "kind": "amount", "basis": "HK-HA-AMOUNT: Strict HKD cents parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)" },
+    { "id": "priorPaidField", "kind": "field", "field": "priorPaidQualifyingCents", "basis": "HA Annual Spending Cap Guide §3-4" },
+    { "id": "sfiField", "kind": "field", "field": "sfiCents", "basis": "HA Annual Spending Cap SFI exclusion" },
+    { "id": "aeTriage345Field", "kind": "field", "field": "aeTriage345Count", "basis": "HA 2026 A&E Triage III-V $400" },
+    { "id": "acuteBedDaysField", "kind": "field", "field": "acuteBedDays", "basis": "HA 2026 Acute Bed $300/d (under-12 $150/d)" },
+    { "id": "convalescentBedDaysField", "kind": "field", "field": "convalescentBedDays", "basis": "HA 2026 Convalescent Bed $200/d (under-12 $100/d)" },
+    { "id": "sopcVisitsField", "kind": "field", "field": "sopcVisits", "basis": "HA 2026 SOPC $250/visit" },
+    { "id": "sopcDrugUnitsField", "kind": "field", "field": "sopcDrugUnits", "basis": "HA 2026 SOPC drug $20/4wk unit" },
+    { "id": "fmcVisitsField", "kind": "field", "field": "fmcVisits", "basis": "HA 2026 FMC $150/visit" },
+    { "id": "householdSizeField", "kind": "field", "field": "householdSize", "basis": "HA Apr 2026 Means Test 1-5 persons" },
+    { "id": "elderlyCountField", "kind": "field", "field": "elderlyCount", "basis": "HA Apr 2026 +$168,000 per elderly 65+ (<= householdSize)" },
+    { "id": "patientAgeGroupEnumField", "kind": "field", "field": "patientAgeGroup", "basis": "HA 2026 Note N3/N4 age group enum" },
+    { "id": "waiverStatusEnumField", "kind": "field", "field": "waiverStatus", "basis": "HA Medical Fee Waiving Mechanism enum" },
+    { "id": "capApprovalEnumField", "kind": "field", "field": "capApprovalStatus", "basis": "HA Annual Spending Cap approval status enum" },
+    { "id": "annualCapCliff", "kind": "boundary", "basis": "HK$10,000 cap cliff ($9,900 -> $10,000 -> $10,300 with $300 HA Account Credit)" },
+    { "id": "strict75IncomeCliff", "kind": "boundary", "basis": "Strict <75% MMDHI cliff ($7,724 full -> $7,725 partial -> $15,451 ineligible)" },
+    { "id": "elderlyAssetCliff", "kind": "boundary", "basis": "1-person 1-elderly $463,000 asset cliff" },
+    { "id": "lawWindowEnd2026", "kind": "boundary", "basis": "Active law window 2026-12-31 -> 2027-01-01 retraction" }
+  ]
+}

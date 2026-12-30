@@ -1,0 +1,14 @@
+{
+  "name": "Hong Kong Public Medical Fee & HK$10,000 Annual Cap (2026)",
+  "short_name": "HK Medical Cap",
+  "description": "Hong Kong Hospital Authority 2026 Public Healthcare Fee Reform, HK$10,000 Annual Spending Cap (cashflow vs HA Account Credit, SFI excluded), under-12 half-price beds & Medical Fee Waiver screening — 100% offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,1376 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "hk-medical-cap",
+  "cases": [
+    {
+      "id": "O01-routine-adult-below-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "derivation": [
+        "1 A&E Triage III-V ($400) + 2 FMC ($300) + 4 FMC drug units ($20) = HK$720; remaining to HK$10,000 cap = HK$9,280"
+      ],
+      "input": {
+        "aeTriage345Count": "1",
+        "fmcVisits": "2",
+        "fmcDrugUnits": "4"
+      },
+      "expected": {
+        "aeFeeCents": "40000",
+        "fmcFeeCents": "32000",
+        "newQualifyingFeesCents": "72000",
+        "qualifyingCashOutflowCents": "72000",
+        "theoreticalCappedQualifyingCents": "72000",
+        "haAccountCreditBalanceCents": "0",
+        "remainingToCapThresholdCents": "928000",
+        "capThresholdReached": "0",
+        "totalCashOutflowCents": "72000"
+      }
+    },
+    {
+      "id": "O02-critical-ae-free-acute-10d",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2",
+        "S3"
+      ],
+      "derivation": [
+        "A&E Triage I/II ($0) + 10d Acute ($3,000; $75 admission abolished) + 4 SOPC ($1,000) + 12 SOPC drugs ($240) + 1 Adv Rad ($500) + 2 Inter Path ($100) = HK$4,840"
+      ],
+      "input": {
+        "aeTriage12Count": "1",
+        "aeTriage345Count": "0",
+        "acuteBedDays": "10",
+        "sopcVisits": "4",
+        "sopcDrugUnits": "12",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0",
+        "radAdvCount": "1",
+        "pathInterCount": "2"
+      },
+      "expected": {
+        "aeFeeCents": "0",
+        "inpatientFeeCents": "300000",
+        "sopcFeeCents": "124000",
+        "radiologyFeeCents": "50000",
+        "pathologyFeeCents": "10000",
+        "totalQualifyingFeesCents": "484000",
+        "qualifyingCashOutflowCents": "484000",
+        "remainingToCapThresholdCents": "516000",
+        "totalCashOutflowCents": "484000"
+      }
+    },
+    {
+      "id": "O03-severe-illness-pre-approval-credit",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "derivation": [
+        "A&E $400 + 30d Acute $9,000 + 14d Conv $2,800 + 6 SOPC $1,500 + 24 drugs $480 + 2 Adv Rad $1,000 + 1 Adv Path $200 = HK$15,380 paid before approval -> HK$10,000 theoretical cap + HK$5,380 non-expiring HA Account Credit"
+      ],
+      "input": {
+        "aeTriage345Count": "1",
+        "acuteBedDays": "30",
+        "convalescentBedDays": "14",
+        "sopcVisits": "6",
+        "sopcDrugUnits": "24",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0",
+        "radAdvCount": "2",
+        "pathAdvCount": "1"
+      },
+      "expected": {
+        "totalQualifyingFeesCents": "1538000",
+        "qualifyingCashOutflowCents": "1538000",
+        "theoreticalCappedQualifyingCents": "1000000",
+        "haAccountCreditBalanceCents": "538000",
+        "postApprovalWaivedFeesCents": "0",
+        "capThresholdReached": "1",
+        "totalCashOutflowCents": "1538000",
+        "theoreticalNetAfterCreditCents": "1000000"
+      }
+    },
+    {
+      "id": "O04-oncology-sfi-excluded-from-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S1",
+        "S4",
+        "S5"
+      ],
+      "derivation": [
+        "Qualifying HK$14,320 (25d Acute $7,500 + 12 Day Proc $3,000 + 8 SOPC $2,000 + 16 drugs $320 + 2 Inter Rad $500 + 2 Adv Rad $1,000) -> $4,320 HA credit; Excluded SFI HK$45,000 -> Total Cash Outflow HK$59,320 (Theoretical Net after Credit + SFI = HK$55,000)"
+      ],
+      "input": {
+        "aeTriage345Count": "0",
+        "acuteBedDays": "25",
+        "dayProcedureCount": "12",
+        "sopcVisits": "8",
+        "sopcDrugUnits": "16",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0",
+        "radInterCount": "2",
+        "radAdvCount": "2",
+        "sfiCents": "45000.00"
+      },
+      "expected": {
+        "totalQualifyingFeesCents": "1432000",
+        "qualifyingCashOutflowCents": "1432000",
+        "theoreticalCappedQualifyingCents": "1000000",
+        "haAccountCreditBalanceCents": "432000",
+        "sfiExcludedCents": "4500000",
+        "totalCashOutflowCents": "5932000",
+        "theoreticalNetAfterCreditCents": "5500000"
+      }
+    },
+    {
+      "id": "O05-exact-10000-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S4",
+        "S5"
+      ],
+      "derivation": [
+        "30d Acute ($9,000) + 4 SOPC ($1,000) = HK$10,000 exact cap threshold; credit = $0, remaining = $0, capThresholdReached = 1"
+      ],
+      "input": {
+        "aeTriage345Count": "0",
+        "acuteBedDays": "30",
+        "sopcVisits": "4",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0"
+      },
+      "expected": {
+        "totalQualifyingFeesCents": "1000000",
+        "qualifyingCashOutflowCents": "1000000",
+        "theoreticalCappedQualifyingCents": "1000000",
+        "haAccountCreditBalanceCents": "0",
+        "remainingToCapThresholdCents": "0",
+        "capThresholdReached": "1"
+      }
+    },
+    {
+      "id": "O06-auto-full-waiver-with-sfi",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S6"
+      ],
+      "derivation": [
+        "Auto full waiver (CSSA/OALA 75+/RCSV L0): HK$7,410 qualifying fees waived to $0; SFI HK$2,000 excluded -> totalCashOutflow = HK$2,000"
+      ],
+      "input": {
+        "waiverStatus": "auto_full",
+        "aeTriage345Count": "2",
+        "acuteBedDays": "15",
+        "sopcVisits": "6",
+        "sopcDrugUnits": "18",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0",
+        "radInterCount": "1",
+        "sfiCents": "2000.00"
+      },
+      "expected": {
+        "newQualifyingFeesCents": "741000",
+        "waiverSavingsCents": "741000",
+        "qualifyingCashOutflowCents": "0",
+        "sfiExcludedCents": "200000",
+        "totalCashOutflowCents": "200000",
+        "screeningCode": "1"
+      }
+    },
+    {
+      "id": "O07-means-1p-full-waiver-strict-below-75",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S6",
+        "S7"
+      ],
+      "derivation": [
+        "1-person 0 elderly: income $7,500 < $7,725 (strict <75% MMDHI), assets $200,000 <= $295,000 -> screeningCode = 2 (likely_full_waiver)"
+      ],
+      "input": {
+        "waiverStatus": "means_screen",
+        "householdSize": "1",
+        "elderlyCount": "0",
+        "monthlyIncomeCents": "7500.00",
+        "netAssetsCents": "200000.00",
+        "aeTriage345Count": "0",
+        "acuteBedDays": "10",
+        "sopcVisits": "4",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0"
+      },
+      "expected": {
+        "totalQualifyingFeesCents": "400000",
+        "effectiveAssetLimitCents": "29500000",
+        "fullWaiverIncomeLimitCents": "772500",
+        "upperIncomeLimitCents": "1545000",
+        "screeningCode": "2"
+      }
+    },
+    {
+      "id": "O08-codex-boundary-1p-income-exact-7725-not-full",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S6"
+      ],
+      "derivation": [
+        "Codex R0 P1-01: 1-person income exactly $7,725 fails strict <75% full-waiver threshold -> screeningCode = 3 (likely_partial_waiver)"
+      ],
+      "input": {
+        "waiverStatus": "means_screen",
+        "householdSize": "1",
+        "elderlyCount": "0",
+        "monthlyIncomeCents": "7725.00",
+        "netAssetsCents": "200000.00"
+      },
+      "expected": {
+        "fullWaiverIncomeLimitCents": "772500",
+        "upperIncomeLimitCents": "1545000",
+        "screeningCode": "3"
+      }
+    },
+    {
+      "id": "O09-codex-boundary-1p-elderly-asset-500k-exceeds-463k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S6",
+        "S7"
+      ],
+      "derivation": [
+        "Codex R0 P0-02: 1-person 1-elderly asset limit = $295,000 + $168,000 = $463,000; $500,000 exceeds -> screeningCode = 4 (not_eligible)"
+      ],
+      "input": {
+        "waiverStatus": "means_screen",
+        "householdSize": "1",
+        "elderlyCount": "1",
+        "monthlyIncomeCents": "7000.00",
+        "netAssetsCents": "500000.00"
+      },
+      "expected": {
+        "effectiveAssetLimitCents": "46300000",
+        "screeningCode": "4"
+      }
+    },
+    {
+      "id": "O10-codex-boundary-2p-1-elderly-asset-450k-passes-568k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S6",
+        "S7"
+      ],
+      "derivation": [
+        "Codex R0 P0-02: 2-person 1-elderly asset limit = $400,000 + $168,000 = $568,000; $450,000 <= $568,000, income $21,000 <= $23,400 -> screeningCode = 3"
+      ],
+      "input": {
+        "waiverStatus": "means_screen",
+        "householdSize": "2",
+        "elderlyCount": "1",
+        "monthlyIncomeCents": "21000.00",
+        "netAssetsCents": "450000.00"
+      },
+      "expected": {
+        "effectiveAssetLimitCents": "56800000",
+        "fullWaiverIncomeLimitCents": "1755000",
+        "upperIncomeLimitCents": "2340000",
+        "screeningCode": "3"
+      }
+    },
+    {
+      "id": "O11-codex-boundary-2p-2-elderly-asset-750k-exceeds-736k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S6",
+        "S7"
+      ],
+      "derivation": [
+        "Codex R0 P0-02: 2-person 2-elderly asset limit = $400,000 + 2×$168,000 = $736,000; $750,000 exceeds -> screeningCode = 4"
+      ],
+      "input": {
+        "waiverStatus": "means_screen",
+        "householdSize": "2",
+        "elderlyCount": "2",
+        "monthlyIncomeCents": "15000.00",
+        "netAssetsCents": "750000.00"
+      },
+      "expected": {
+        "effectiveAssetLimitCents": "73600000",
+        "screeningCode": "4"
+      }
+    },
+    {
+      "id": "O12-codex-boundary-child-under12-acute-10d-1500",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3"
+      ],
+      "derivation": [
+        "Codex R0 P1-03: Child under 12 acute bed half-price = 10 × HK$150 = HK$1,500"
+      ],
+      "input": {
+        "patientAgeGroup": "child_under12",
+        "aeTriage345Count": "0",
+        "acuteBedDays": "10",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0"
+      },
+      "expected": {
+        "inpatientFeeCents": "150000",
+        "totalQualifyingFeesCents": "150000",
+        "qualifyingCashOutflowCents": "150000",
+        "remainingToCapThresholdCents": "850000"
+      }
+    },
+    {
+      "id": "O13-child-under12-convalescent-10d-1000",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3"
+      ],
+      "derivation": [
+        "Child under 12 convalescent bed half-price = 10 × HK$100 = HK$1,000"
+      ],
+      "input": {
+        "patientAgeGroup": "child_under12",
+        "aeTriage345Count": "0",
+        "convalescentBedDays": "10",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0"
+      },
+      "expected": {
+        "inpatientFeeCents": "100000",
+        "totalQualifyingFeesCents": "100000",
+        "qualifyingCashOutflowCents": "100000"
+      }
+    },
+    {
+      "id": "O14-codex-boundary-fmc-plus-adv-pathology-350",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3"
+      ],
+      "derivation": [
+        "Codex R0 P1-02: 1 FMC visit ($150) + 1 Advanced Pathology ($200) = HK$350"
+      ],
+      "input": {
+        "aeTriage345Count": "0",
+        "fmcVisits": "1",
+        "fmcDrugUnits": "0",
+        "pathAdvCount": "1"
+      },
+      "expected": {
+        "fmcFeeCents": "15000",
+        "pathologyFeeCents": "20000",
+        "totalQualifyingFeesCents": "35000",
+        "totalCashOutflowCents": "35000"
+      }
+    },
+    {
+      "id": "O15-codex-boundary-paid-9900-plus-400-credit-300",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S4",
+        "S5"
+      ],
+      "derivation": [
+        "Codex R0 P0-01: Prior paid $9,900 + $400 A&E before approval = $10,300 cash outflow -> $10,000 cap + $300 non-expiring HA Account Credit"
+      ],
+      "input": {
+        "priorPaidQualifyingCents": "9900.00",
+        "aeTriage345Count": "1",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0"
+      },
+      "expected": {
+        "newQualifyingFeesCents": "40000",
+        "totalQualifyingFeesCents": "1030000",
+        "qualifyingCashOutflowCents": "1030000",
+        "theoreticalCappedQualifyingCents": "1000000",
+        "haAccountCreditBalanceCents": "30000",
+        "capThresholdReached": "1"
+      }
+    },
+    {
+      "id": "O16-post-approval-waiver-new-fees-zero",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S4",
+        "S5"
+      ],
+      "derivation": [
+        "Cap already approved at $10,000: new $3,500 qualifying fees waived ($0 cash), SFI $5,000 excluded -> totalCashOutflow = HK$15,000"
+      ],
+      "input": {
+        "capApprovalStatus": "already_approved",
+        "priorPaidQualifyingCents": "10000.00",
+        "aeTriage345Count": "0",
+        "acuteBedDays": "10",
+        "sopcVisits": "2",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0",
+        "sfiCents": "5000.00"
+      },
+      "expected": {
+        "newQualifyingFeesCents": "350000",
+        "postApprovalWaivedFeesCents": "350000",
+        "qualifyingCashOutflowCents": "1000000",
+        "haAccountCreditBalanceCents": "0",
+        "sfiExcludedCents": "500000",
+        "totalCashOutflowCents": "1500000"
+      }
+    },
+    {
+      "id": "O17-post-approval-with-prior-excess-credit",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S4",
+        "S5"
+      ],
+      "derivation": [
+        "Cap approved with $11,500 prior paid: $1,500 HA Account Credit + $800 new A&E fees waived"
+      ],
+      "input": {
+        "capApprovalStatus": "already_approved",
+        "priorPaidQualifyingCents": "11500.00",
+        "aeTriage345Count": "2",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0"
+      },
+      "expected": {
+        "newQualifyingFeesCents": "80000",
+        "postApprovalWaivedFeesCents": "80000",
+        "qualifyingCashOutflowCents": "1150000",
+        "haAccountCreditBalanceCents": "150000",
+        "theoreticalCappedQualifyingCents": "1000000"
+      }
+    },
+    {
+      "id": "O18-sopc-drug-9-units-430",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3",
+        "S9"
+      ],
+      "derivation": [
+        "1 SOPC ($250) + 9 drug 4-wk units ($180) = HK$430"
+      ],
+      "input": {
+        "aeTriage345Count": "0",
+        "sopcVisits": "1",
+        "sopcDrugUnits": "9",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0"
+      },
+      "expected": {
+        "sopcFeeCents": "43000",
+        "totalCashOutflowCents": "43000"
+      }
+    },
+    {
+      "id": "O19-fmc-drug-4-units-170",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3",
+        "S9"
+      ],
+      "derivation": [
+        "1 FMC ($150) + 4 drug 4-wk units ($20) = HK$170"
+      ],
+      "input": {
+        "aeTriage345Count": "0",
+        "fmcVisits": "1",
+        "fmcDrugUnits": "4"
+      },
+      "expected": {
+        "fmcFeeCents": "17000",
+        "totalCashOutflowCents": "17000"
+      }
+    },
+    {
+      "id": "O20-radiology-all-tiers",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3",
+        "S8"
+      ],
+      "derivation": [
+        "3 Basic ($0) + 2 Inter ($500) + 1 Adv ($500) = HK$1,000"
+      ],
+      "input": {
+        "aeTriage345Count": "0",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0",
+        "radBasicCount": "3",
+        "radInterCount": "2",
+        "radAdvCount": "1"
+      },
+      "expected": {
+        "radiologyFeeCents": "100000",
+        "totalCashOutflowCents": "100000"
+      }
+    },
+    {
+      "id": "O21-pathology-all-tiers",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3"
+      ],
+      "derivation": [
+        "5 Basic ($0) + 3 Inter ($150) + 2 Adv ($400) = HK$550"
+      ],
+      "input": {
+        "aeTriage345Count": "0",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0",
+        "pathBasicCount": "5",
+        "pathInterCount": "3",
+        "pathAdvCount": "2"
+      },
+      "expected": {
+        "pathologyFeeCents": "55000",
+        "totalCashOutflowCents": "55000"
+      }
+    },
+    {
+      "id": "O22-means-1p-1-elderly-exact-463k-pass",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S6"
+      ],
+      "derivation": [
+        "1p 1-elderly exact asset limit $463,000 & income $7,724 < $7,725 -> screeningCode = 2 (likely_full_waiver)"
+      ],
+      "input": {
+        "waiverStatus": "means_screen",
+        "householdSize": "1",
+        "elderlyCount": "1",
+        "monthlyIncomeCents": "7724.00",
+        "netAssetsCents": "463000.00"
+      },
+      "expected": {
+        "effectiveAssetLimitCents": "46300000",
+        "screeningCode": "2"
+      }
+    },
+    {
+      "id": "O23-means-1p-income-exact-15450-partial",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S6"
+      ],
+      "derivation": [
+        "1p income exactly $15,450 (150% MMDHI) & assets $295,000 -> screeningCode = 3 (likely_partial_waiver)"
+      ],
+      "input": {
+        "waiverStatus": "means_screen",
+        "householdSize": "1",
+        "elderlyCount": "0",
+        "monthlyIncomeCents": "15450.00",
+        "netAssetsCents": "295000.00"
+      },
+      "expected": {
+        "upperIncomeLimitCents": "1545000",
+        "screeningCode": "3"
+      }
+    },
+    {
+      "id": "O24-means-1p-income-15451-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S6"
+      ],
+      "derivation": [
+        "1p income $15,451 > $15,450 -> screeningCode = 4 (not_eligible_means_test)"
+      ],
+      "input": {
+        "waiverStatus": "means_screen",
+        "householdSize": "1",
+        "elderlyCount": "0",
+        "monthlyIncomeCents": "15451.00",
+        "netAssetsCents": "100000.00"
+      },
+      "expected": {
+        "screeningCode": "4"
+      }
+    },
+    {
+      "id": "O25-means-3p-all-elderly-1025k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S6",
+        "S7"
+      ],
+      "derivation": [
+        "3p 3-elderly asset limit = $521,000 + 3×$168,000 = $1,025,000; income $29,999 < $30,000 -> screeningCode = 2"
+      ],
+      "input": {
+        "waiverStatus": "means_screen",
+        "householdSize": "3",
+        "elderlyCount": "3",
+        "monthlyIncomeCents": "29999.00",
+        "netAssetsCents": "1025000.00"
+      },
+      "expected": {
+        "effectiveAssetLimitCents": "102500000",
+        "fullWaiverIncomeLimitCents": "3000000",
+        "upperIncomeLimitCents": "4000000",
+        "screeningCode": "2"
+      }
+    },
+    {
+      "id": "O26-means-4p-2-elderly-944k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S6",
+        "S7"
+      ],
+      "derivation": [
+        "4p 2-elderly asset limit = $608,000 + 2×$168,000 = $944,000; income exactly $38,400 -> screeningCode = 3"
+      ],
+      "input": {
+        "waiverStatus": "means_screen",
+        "householdSize": "4",
+        "elderlyCount": "2",
+        "monthlyIncomeCents": "38400.00",
+        "netAssetsCents": "944000.00"
+      },
+      "expected": {
+        "effectiveAssetLimitCents": "94400000",
+        "fullWaiverIncomeLimitCents": "3840000",
+        "upperIncomeLimitCents": "5120000",
+        "screeningCode": "3"
+      }
+    },
+    {
+      "id": "O27-means-5p-all-elderly-1515k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S6",
+        "S7"
+      ],
+      "derivation": [
+        "5p 5-elderly asset limit = $675,000 + 5×$168,000 = $1,515,000; income $40,274 < $40,275 -> screeningCode = 2"
+      ],
+      "input": {
+        "waiverStatus": "means_screen",
+        "householdSize": "5",
+        "elderlyCount": "5",
+        "monthlyIncomeCents": "40274.00",
+        "netAssetsCents": "1515000.00"
+      },
+      "expected": {
+        "effectiveAssetLimitCents": "151500000",
+        "fullWaiverIncomeLimitCents": "4027500",
+        "upperIncomeLimitCents": "5370000",
+        "screeningCode": "2"
+      }
+    },
+    {
+      "id": "O28-zero-utilization-zero-cost",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3"
+      ],
+      "derivation": [
+        "Zero utilization across all services -> HK$0 total cash outflow, HK$10,000 remaining headroom"
+      ],
+      "input": {
+        "aeTriage345Count": "0",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0"
+      },
+      "expected": {
+        "newQualifyingFeesCents": "0",
+        "totalCashOutflowCents": "0",
+        "remainingToCapThresholdCents": "1000000",
+        "capThresholdReached": "0"
+      }
+    },
+    {
+      "id": "O29-day-procedure-only-4-visits",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3"
+      ],
+      "derivation": [
+        "4 Day Procedure attendances × HK$250 = HK$1,000"
+      ],
+      "input": {
+        "aeTriage345Count": "0",
+        "dayProcedureCount": "4",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0"
+      },
+      "expected": {
+        "inpatientFeeCents": "100000",
+        "totalCashOutflowCents": "100000"
+      }
+    },
+    {
+      "id": "O30-child-under12-day-procedure-still-250",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3"
+      ],
+      "derivation": [
+        "Child under 12: 2d Acute ($300) + 2d Conv ($200) + 1 Day Proc ($250 standard) = HK$750"
+      ],
+      "input": {
+        "patientAgeGroup": "child_under12",
+        "aeTriage345Count": "0",
+        "acuteBedDays": "2",
+        "convalescentBedDays": "2",
+        "dayProcedureCount": "1",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0"
+      },
+      "expected": {
+        "inpatientFeeCents": "75000",
+        "totalCashOutflowCents": "75000"
+      }
+    },
+    {
+      "id": "O31-jan-1-2026-window-start",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-01-01",
+      "sourceRefs": [
+        "S2",
+        "S3"
+      ],
+      "derivation": [
+        "First day of 2026 reform (2026-01-01): 1 A&E Triage III-V = HK$400"
+      ],
+      "input": {
+        "aeTriage345Count": "1",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0"
+      },
+      "expected": {
+        "aeFeeCents": "40000",
+        "totalCashOutflowCents": "40000"
+      }
+    },
+    {
+      "id": "O32-dec-31-2026-window-end",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "hk-ha-fee-reform-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "S2",
+        "S3"
+      ],
+      "derivation": [
+        "Last day of 2026 active window (2026-12-31): 1d Acute Bed = HK$300"
+      ],
+      "input": {
+        "aeTriage345Count": "0",
+        "acuteBedDays": "1",
+        "fmcVisits": "0",
+        "fmcDrugUnits": "0"
+      },
+      "expected": {
+        "inpatientFeeCents": "30000",
+        "totalCashOutflowCents": "30000"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "HK-HA-AMOUNT: Strict HKD cents parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)",
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "500000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "10,000.00",
+        null
+      ],
+      "extra": [
+        [
+          "10000.00",
+          1000000
+        ],
+        [
+          "45000",
+          4500000
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "100.123",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "priorPaidField": {
+        "field": "priorPaidQualifyingCents",
+        "outputId": "qualifyingCashOutflowCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "5000.00",
+          572000
+        ],
+        "cases": [
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "HA Annual Spending Cap Guide §3-4: Prior paid 2026 qualifying fees accept 0.00..1,000,000.00 HKD"
+      },
+      "sfiField": {
+        "field": "sfiCents",
+        "outputId": "totalCashOutflowCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "45000.00",
+          4572000
+        ],
+        "cases": [
+          [
+            "-0.01",
+            null
+          ],
+          [
+            "5000000.01",
+            null
+          ],
+          [
+            "1,000.00",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "HA Annual Spending Cap: Excluded Self-Financed Items (SFI) accept 0.00..5,000,000.00 HKD"
+      },
+      "aeTriage345Field": {
+        "field": "aeTriage345Count",
+        "outputId": "aeFeeCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "2",
+          80000
+        ],
+        "cases": [
+          [
+            "-1",
+            null
+          ],
+          [
+            "366",
+            null
+          ],
+          [
+            "1.5",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "HA 2026 Fees: A&E Triage III-V attendances accept integer 0..365"
+      },
+      "acuteBedDaysField": {
+        "field": "acuteBedDays",
+        "outputId": "inpatientFeeCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "10",
+          300000
+        ],
+        "cases": [
+          [
+            "-1",
+            null
+          ],
+          [
+            "367",
+            null
+          ],
+          [
+            "2.5",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "HA 2026 Fees: Inpatient acute general bed days accept integer 0..366"
+      },
+      "convalescentBedDaysField": {
+        "field": "convalescentBedDays",
+        "outputId": "inpatientFeeCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "14",
+          280000
+        ],
+        "cases": [
+          [
+            "-1",
+            null
+          ],
+          [
+            "367",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "HA 2026 Fees: Inpatient convalescent/rehab/infirmary/psychiatric days accept integer 0..366"
+      },
+      "sopcVisitsField": {
+        "field": "sopcVisits",
+        "outputId": "sopcFeeCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "4",
+          100000
+        ],
+        "cases": [
+          [
+            "-1",
+            null
+          ],
+          [
+            "366",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "HA 2026 Fees: SOPC attendances accept integer 0..365"
+      },
+      "sopcDrugUnitsField": {
+        "field": "sopcDrugUnits",
+        "outputId": "sopcFeeCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "12",
+          24000
+        ],
+        "cases": [
+          [
+            "-1",
+            null
+          ],
+          [
+            "2001",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "HA 2026 Fees: SOPC standard drug 4-week units accept integer 0..2000"
+      },
+      "fmcVisitsField": {
+        "field": "fmcVisits",
+        "outputId": "fmcFeeCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "2",
+          32000
+        ],
+        "cases": [
+          [
+            "-1",
+            null
+          ],
+          [
+            "366",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "HA 2026 Fees: Family Medicine Clinic (FMC/GOPC) attendances accept integer 0..365"
+      },
+      "householdSizeField": {
+        "field": "householdSize",
+        "outputId": "effectiveAssetLimitCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "2",
+          40000000
+        ],
+        "cases": [
+          [
+            "0",
+            null
+          ],
+          [
+            "6",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "HA Apr 2026 Means Test Table: Supported household sizes accept integer 1..5"
+      },
+      "elderlyCountField": {
+        "field": "elderlyCount",
+        "outputId": "effectiveAssetLimitCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "householdSize": "2",
+            "elderlyCount": "1"
+          },
+          56800000
+        ],
+        "cases": [
+          [
+            {
+              "householdSize": "2",
+              "elderlyCount": "3"
+            },
+            null
+          ],
+          [
+            {
+              "householdSize": "1",
+              "elderlyCount": "-1"
+            },
+            null
+          ]
+        ],
+        "basis": "HA Apr 2026 Means Test Table: Elderly count aged 65+ strictly bounded by householdSize (0..5)"
+      },
+      "patientAgeGroupEnumField": {
+        "field": "patientAgeGroup",
+        "outputId": "inpatientFeeCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "adult_12plus",
+          0
+        ],
+        "cases": [
+          [
+            "senior",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "HA 2026 Fees Note N3/N4: Patient age group enum accepts adult_12plus, child_under12"
+      },
+      "waiverStatusEnumField": {
+        "field": "waiverStatus",
+        "outputId": "screeningCode",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "none",
+          0
+        ],
+        "cases": [
+          [
+            "partial",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "HA Medical Fee Waiving Mechanism: Waiver status enum accepts none, auto_full, means_screen"
+      },
+      "capApprovalEnumField": {
+        "field": "capApprovalStatus",
+        "outputId": "postApprovalWaivedFeesCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "capApprovalStatus": "before_approval",
+            "priorPaidQualifyingCents": "0.00"
+          },
+          0
+        ],
+        "cases": [
+          [
+            "pending",
+            null
+          ],
+          [
+            "",
+            null
+          ],
+          [
+            {
+              "capApprovalStatus": "already_approved",
+              "waiverStatus": "auto_full",
+              "priorPaidQualifyingCents": "10000.00"
+            },
+            null
+          ]
+        ],
+        "basis": "HA Annual Spending Cap Guide §3-4: Cap approval status enum accepts before_approval, already_approved"
+      }
+    },
+    "boundaries": {
+      "annualCapCliff": {
+        "field": "priorPaidQualifyingCents",
+        "outputId": "haAccountCreditBalanceCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "priorPaidQualifyingCents": "9900.00",
+            "aeTriage345Count": "0",
+            "fmcVisits": "0",
+            "fmcDrugUnits": "0"
+          },
+          0
+        ],
+        "at": [
+          {
+            "priorPaidQualifyingCents": "10000.00",
+            "aeTriage345Count": "0",
+            "fmcVisits": "0",
+            "fmcDrugUnits": "0"
+          },
+          0
+        ],
+        "after": [
+          {
+            "priorPaidQualifyingCents": "9900.00",
+            "aeTriage345Count": "1",
+            "fmcVisits": "0",
+            "fmcDrugUnits": "0"
+          },
+          30000
+        ],
+        "basis": "HA Annual Spending Cap: HK$10,000 threshold crossing (9,900 -> $0 credit, 10,000 -> $0 credit, 10,300 -> $300 HA credit)"
+      },
+      "strict75IncomeCliff": {
+        "field": "monthlyIncomeCents",
+        "outputId": "screeningCode",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "waiverStatus": "means_screen",
+            "householdSize": "1",
+            "elderlyCount": "0",
+            "monthlyIncomeCents": "7724.00",
+            "netAssetsCents": "200000.00"
+          },
+          2
+        ],
+        "at": [
+          {
+            "waiverStatus": "means_screen",
+            "householdSize": "1",
+            "elderlyCount": "0",
+            "monthlyIncomeCents": "7725.00",
+            "netAssetsCents": "200000.00"
+          },
+          3
+        ],
+        "after": [
+          {
+            "waiverStatus": "means_screen",
+            "householdSize": "1",
+            "elderlyCount": "0",
+            "monthlyIncomeCents": "15451.00",
+            "netAssetsCents": "200000.00"
+          },
+          4
+        ],
+        "basis": "HA Nov 2026 Q3 MMDHI: 1-person strict <75% full-waiver cliff (7,724 -> code 2 full, 7,725 -> code 3 partial, 15,451 -> code 4 ineligible)"
+      },
+      "elderlyAssetCliff": {
+        "field": "netAssetsCents",
+        "outputId": "screeningCode",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "waiverStatus": "means_screen",
+            "householdSize": "1",
+            "elderlyCount": "1",
+            "monthlyIncomeCents": "7000.00",
+            "netAssetsCents": "462999.00"
+          },
+          2
+        ],
+        "at": [
+          {
+            "waiverStatus": "means_screen",
+            "householdSize": "1",
+            "elderlyCount": "1",
+            "monthlyIncomeCents": "7000.00",
+            "netAssetsCents": "463000.00"
+          },
+          2
+        ],
+        "after": [
+          {
+            "waiverStatus": "means_screen",
+            "householdSize": "1",
+            "elderlyCount": "1",
+            "monthlyIncomeCents": "7000.00",
+            "netAssetsCents": "463001.00"
+          },
+          4
+        ],
+        "basis": "HA Apr 2026 Asset Formula: 1-person 1-elderly asset limit HK$463,000 (462,999 -> pass, 463,000 -> pass, 463,001 -> fail)"
+      },
+      "lawWindowEnd2026": {
+        "field": "evaluationDate",
+        "outputId": "totalCashOutflowCents",
+        "before": [
+          {
+            "evaluationDate": "2026-12-30"
+          },
+          72000
+        ],
+        "at": [
+          {
+            "evaluationDate": "2026-12-31"
+          },
+          72000
+        ],
+        "after": [
+          {
+            "evaluationDate": "2027-01-01"
+          },
+          null
+        ],
+        "basis": "HA 2026 Fee Reform Active Window: 2026-12-31 active -> valid; 2027-01-01 out-of-window -> retracted"
+      }
+    }
+  }
+}

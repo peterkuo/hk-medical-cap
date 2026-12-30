@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-HK" data-region="HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="香港醫管局 2026 公營醫療收費改革、全年 HK$10,000 收費上限（核准前超額轉帳戶結餘 vs 核准後豁免、自費項目 SFI 排除）、12 歲以下兒童住院半價及醫療費用減免預篩 — 100% 本機離線試算。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="香港公營醫療收費與全年 HK$10,000 上限試算 (2026)">
+  <meta property="og:description" content="2026 醫管局急症室、住院、專科與家庭醫學門診、非緊急放射及病理分級收費、全年 HK$10,000 上限與醫療費用減免預篩（繁中／英文離線版）。">
+  <title>香港公營醫療收費與全年 HK$10,000 上限</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="HK">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 5 3.1 8.4 7 9 3.9-.6 7-4 7-9V6l-7-3Z"/><path d="M12 8v8M8 12h8"/></svg>
+          <strong id="appTitle" data-text="appTitle">香港公營醫療收費與全年 HK$10,000 上限</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">HK · 2026 上限 HK$10k</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" data-aria-label="ariaSwitchLang" aria-label="切換語言">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" data-aria-label="ariaUndo" aria-label="復原上一步" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" data-aria-label="ariaRedo" aria-label="重做下一步" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" data-aria-label="ariaShare" aria-label="分享試算連結">↗</button>
+        <button id="help" type="button" class="icon-btn" data-aria-label="ariaHelp" aria-label="說明與設定" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">2026 公營醫療收費規則視窗為 2026-01-01 至 2026-12-31。2027 年起請以醫管局最新收費及減免公布為準。</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">已儲存設定格式無法讀取，目前改用安全預設值。</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">清除損毀資料</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">發生未預期錯誤，請重設輸入或重新載入。</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">重設</button>
+    </div>
+
+    <nav class="mobile-tabs" data-aria-label="ariaSections" aria-label="分頁導覽">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">結果</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">輸入</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">明細</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">2026 全年現金支出（合資格公營醫療＋自費項目）</span>
+          <span id="statusPill" class="status-pill" data-status="ok" data-text="statusOk">未達 HK$10,000 上限 · 正常收費</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">HK$720</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">合資格 HK$720 ＋ 自費 SFI HK$0 · 距上限 HK$9,280</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barQualifyingLabel">合資格醫療費</span>
+            <div class="bar-track"><span id="barQualifyingFill" class="bar-fill is-winner"></span></div>
+            <strong id="barQualifyingVal" class="bar-val num accent-text" dir="ltr">HK$720</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCapLabel">理論上限封頂</span>
+            <div class="bar-track"><span id="barCapFill" class="bar-fill is-net"></span></div>
+            <strong id="barCapVal" class="bar-val num" dir="ltr">HK$720</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCreditLabel">醫管局帳戶結餘</span>
+            <div class="bar-track"><span id="barCreditFill" class="bar-fill is-info"></span></div>
+            <strong id="barCreditVal" class="bar-val num" dir="ltr">HK$0</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barSfiLabel">自費項目 SFI</span>
+            <div class="bar-track"><span id="barSfiFill" class="bar-fill is-warn"></span></div>
+            <strong id="barSfiVal" class="bar-val num" dir="ltr">HK$0</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiCapLabel">理論上限與帳戶結餘</span>
+            <strong id="capOut" class="num accent-text" dir="ltr">HK$720</strong>
+            <small id="capSub" class="cell-sub num" dir="ltr">帳戶結餘 HK$0 · 距上限 HK$9,280</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiWaivedLabel">減免／核准後豁免</span>
+            <strong id="waivedOut" class="num accent-text" dir="ltr">HK$0</strong>
+            <small id="waivedSub" class="cell-sub num" dir="ltr">核准前須先繳清合資格帳單</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiSfiLabel">自費項目 SFI（不計入上限）</span>
+            <strong id="sfiOut" class="num" dir="ltr">HK$0</strong>
+            <small id="sfiSub" class="cell-sub num" dir="ltr">理論淨負擔（扣結餘＋SFI）HK$720</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiMeansLabel">醫療費用減免預篩</span>
+            <strong id="meansOut" class="num" dir="ltr">未啟用預篩</strong>
+            <small id="meansSub" class="cell-sub num" dir="ltr">一般符合資格人士</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">2026 醫管局收費分項與上限核對</strong>
+            <span class="trace-tag"><span data-text="traceLabel">生效規則</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowAeInpatient">急症室＋住院／日間程序</td>
+                <td id="rowAeInpatientOut" class="num" dir="ltr">HK$400</td>
+              </tr>
+              <tr>
+                <td data-text="rowOutpatient">專科門診＋家庭醫學診所（含藥費）</td>
+                <td id="rowOutpatientOut" class="num" dir="ltr">HK$320</td>
+              </tr>
+              <tr>
+                <td data-text="rowDiagnostics">非緊急放射診斷＋病理檢驗</td>
+                <td id="rowDiagnosticsOut" class="num" dir="ltr">HK$0</td>
+              </tr>
+              <tr>
+                <td data-text="rowCapStatus">全年上限與減免狀態</td>
+                <td id="rowCapStatusOut" class="num" dir="ltr">HK$720 / HK$10,000</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">複製摘要</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">匯出 CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">列印 A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">分享</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">附帶情境</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">2026 醫療使用量、全年上限與減免預篩</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">重設</button>
+        </div>
+
+        <div class="preset-row" role="group" data-aria-label="ariaPresets" aria-label="快速試算情境">
+          <button id="presetRoutineBtn" type="button" class="chip-btn is-active" data-text="presetRoutine">一般求診</button>
+          <button id="presetSevereBtn" type="button" class="chip-btn" data-text="presetSevere">大病達上限</button>
+          <button id="presetOncologyBtn" type="button" class="chip-btn" data-text="presetOncology">腫瘤＋自費藥</button>
+          <button id="presetWaiverBtn" type="button" class="chip-btn" data-text="presetWaiver">2人1長者減免</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="ageGroupLabel">病人年齡組別</span>
+            <select id="patientAgeGroupIn">
+              <option value="adult_12plus" selected data-text="ageAdult">12 歲或以上（標準住院）</option>
+              <option value="child_under12" data-text="ageChild">12 歲以下兒童（住院半價）</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="waiverLabel">醫療費用減免類別</span>
+            <select id="waiverStatusIn">
+              <option value="none" selected data-text="waiverNone">一般符合資格人士（無減免）</option>
+              <option value="auto_full" data-text="waiverAuto">自動全額豁免（綜援／75+長生津／RCSV 0）</option>
+              <option value="means_screen" data-text="waiverMeans">經濟審查預篩（1–5 人家庭）</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="capStatusLabel">HK$10,000 上限核准狀態</span>
+            <select id="capApprovalStatusIn">
+              <option value="before_approval" selected data-text="capBefore">未獲批／等候批核（先付後轉結餘）</option>
+              <option value="already_approved" data-text="capApproved">2026 上限已獲批（新合資格費 $0）</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="priorPaidLabel">今年已繳合資格公營醫療費 (HK$)</span>
+            <input id="priorPaidQualifyingIn" type="text" inputmode="decimal" autocomplete="off" value="0" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="ae12Label">急症室危殆／危急 I–II 類 ($0)</span>
+            <input id="aeTriage12CountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="ae345Label">急症室緊急至非緊急 III–V 類 ($400)</span>
+            <input id="aeTriage345CountIn" type="text" inputmode="numeric" autocomplete="off" value="1" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="acuteDaysLabel">急症病床日數 ($300／兒童 $150)</span>
+            <input id="acuteBedDaysIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="convDaysLabel">療養／復康／精神科日數 ($200／兒童 $100)</span>
+            <input id="convalescentBedDaysIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="dayProcLabel">日間程序及治理次數 ($250)</span>
+            <input id="dayProcedureCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="sopcVisitsLabel">專科門診 SOPC 次數 ($250)</span>
+            <input id="sopcVisitsIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="sopcDrugsLabel">專科標準藥物 4 星期單位 ($20)</span>
+            <input id="sopcDrugUnitsIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="fmcVisitsLabel">家庭醫學診所 FMC 次數 ($150)</span>
+            <input id="fmcVisitsIn" type="text" inputmode="numeric" autocomplete="off" value="2" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="fmcDrugsLabel">家庭醫學藥物 4 星期單位 ($5)</span>
+            <input id="fmcDrugUnitsIn" type="text" inputmode="numeric" autocomplete="off" value="4" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="sfiLabel">自費藥物／自購醫療項目 SFI (HK$)</span>
+            <input id="sfiIn" type="text" inputmode="decimal" autocomplete="off" value="0" dir="ltr">
+          </label>
+        </div>
+
+        <details id="diagDetails" class="sub-panel">
+          <summary data-text="diagSectionTitle">非緊急放射診斷及病理檢驗（門診 SOPC／FMC）</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="radBasicLabel">放射：基礎 X 光 ($0)</span>
+              <input id="radBasicCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="radInterLabel">放射：中階超聲波／造影 ($250)</span>
+              <input id="radInterCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="radAdvLabel">放射：進階 CT／MRI／PET ($500)</span>
+              <input id="radAdvCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="pathBasicLabel">病理：基礎驗血 ($0)</span>
+              <input id="pathBasicCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="pathInterLabel">病理：中階檢驗 ($50)</span>
+              <input id="pathInterCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="pathAdvLabel">病理：進階檢驗 ($200)</span>
+              <input id="pathAdvCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <details id="meansDetails" class="sub-panel">
+          <summary data-text="meansSectionTitle">醫療費用減免預篩（Q3 2026 MMDHI · 每名長者 +$168k）</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="hhSizeLabel">家庭人數（1–5 人）</span>
+              <input id="householdSizeIn" type="text" inputmode="numeric" autocomplete="off" value="1" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="elderlyCountLabel">65 歲或以上長者人數</span>
+              <input id="elderlyCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="monthlyIncomeLabel">家庭每月總入息 (HK$)</span>
+              <input id="monthlyIncomeIn" type="text" inputmode="decimal" autocomplete="off" value="12000" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="netAssetsLabel">家庭總淨資產，不含自住物業 (HK$)</span>
+              <input id="netAssetsIn" type="text" inputmode="decimal" autocomplete="off" value="200000" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <p class="legal-note" data-text="lawBasisNote">依醫管局 2026-01-01 生效收費表、HK$10,000 全年上限申請指引（核准前超額轉不設期限醫管局帳戶結餘，非自動退現金；2025 年服務即使 2026 年開單亦不計入；2026 年度申請截至 2027-03-31）及醫療費用減免機制（Q3 2026 MMDHI 嚴格 &lt;75% 全額門檻；資產限額 = 家庭基本限額 + $168,000 × 65 歲以上長者人數）。自費項目 SFI 不計入上限。</p>
+      </section>
+    </div>
+  </main>
+
+  <output id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" data-text="toastUndo" hidden>復原</button>
+  </output>
+
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle">
+    <div class="dialog-head">
+      <strong id="helpTitle" data-text="helpTitle">使用說明、法規依據與本機隱私</strong>
+      <button id="closeHelpBtn" type="button" class="btn-secondary" data-text="close">關閉</button>
+    </div>
+    <div class="dialog-body">
+      <div class="pref-row">
+        <label for="language" data-text="langLabel">介面語言</label>
+        <select id="language">
+          <option value="zh-HK">繁體中文（香港）</option>
+          <option value="en">English (HK)</option>
+        </select>
+      </div>
+      <div class="pref-row">
+        <span data-text="saveLocalLabel">於本機瀏覽器儲存目前輸入（預設關閉）</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false">OFF</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">清除本機已存資料</button>
+        </div>
+      </div>
+      <div>
+        <h3 data-text="lawSourcesTitle">官方一次法源與規則範圍</h3>
+        <p data-text="lawBasisNote">依醫管局 2026-01-01 生效收費表、HK$10,000 全年上限申請指引及醫療費用減免機制。</p>
+      </div>
+      <div class="web-only-box">
+        <!-- web:install -->
+        <button id="update" type="button" class="btn-secondary" data-text="checkUpdates" hidden>檢查更新</button>
+        <p data-text="browserUpdates">瀏覽器版會隨重新整理自動取得最新版本。</p>
+        <span id="updateStatus" class="muted"></span>
+        <a id="offline" href="./offline.html" download="hk-medical-cap-offline.html" class="btn-secondary" data-text="downloadOffline">下載離線版</a>
+        <p data-text="downloadHelp">下載單一離線 HTML 檔（內建嚴格 SHA-256 CSP），無需網路即可計算。</p>
+        <section id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <button id="allVersions" type="button" class="btn-link" hidden data-text="allVersions">更多舊版本</button>
+        </section>
+        <!-- /web:install -->
+      </div>
+      <div class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">更多小工具</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr" data-text="licenseLabel">MIT 授權條款</a>
+        <span>·</span>
+        <a href="https://www.ha.org.hk/visitor/fees_and_charges.asp?lang=ENG" target="_blank" rel="noopener noreferrer" dir="ltr">ha.org.hk</a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
