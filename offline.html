@@ -11,7 +11,7 @@
   <meta property="og:description" content="2026 醫管局急症室、住院、專科與家庭醫學門診、非緊急放射及病理分級收費、全年 HK$10,000 上限與醫療費用減免預篩（繁中／英文離線版）。">
   <title>香港公營醫療收費與全年 HK$10,000 上限</title>
   <meta name="robots" content="noindex">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-dw9M9NzOFILq9MNKqN37ZNtL88L+4OcfiZjuniFJJLA='; script-src 'sha256-Yh7KFCRuR/r3s2iHEBYLh+rMrixnOxNyskItk1yRPDE=' 'sha256-9nkgasfZaADFwnwVtGU0muUdVjGc+UHVNXWtbSzASmU=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-ZTxMLfMIWAzSp+6+aqG+qmTeJfpa8CIfJa84mhDv4H4=' 'sha256-jVFEXPsIr3GhJry0a8/mEfDP+QJ0OM52Q/MeZ0KLn98=' 'sha256-hL3UFSu0Bh9RFy1WANcqa2w9la8hNW75yH5HHYSAsRw='; img-src 'self' data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-dw9M9NzOFILq9MNKqN37ZNtL88L+4OcfiZjuniFJJLA='; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-9nkgasfZaADFwnwVtGU0muUdVjGc+UHVNXWtbSzASmU=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-ZTxMLfMIWAzSp+6+aqG+qmTeJfpa8CIfJa84mhDv4H4=' 'sha256-jVFEXPsIr3GhJry0a8/mEfDP+QJ0OM52Q/MeZ0KLn98=' 'sha256-ZHYzJAxdk0+SDdTjAqg8d1SBhBZBgODrpETvWYCwQ/o='; img-src 'self' data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <style>
 :root {
   --bg: #f5f3ee;
@@ -964,6 +964,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
     <p data-text="fixedVersion"></p>
       </div>
       <div class="dialog-footer-links">
+        <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app">Share this app</button></p>
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">更多小工具</a>
         <span>·</span>
         <a href="./LICENSE" dir="ltr" data-text="licenseLabel">MIT 授權條款</a>
@@ -973,7 +974,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
     </div>
   </dialog>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -10364,6 +10365,29 @@ function mountCalculatorWorkbench(config) {
   if (isNodeCjs) {
     module.exports = calcMod;
   }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  const L = {en:'Share this app','zh-TW':'分享這個 App','zh-CN':'分享这个 App',ja:'このアプリを共有',ko:'이 앱 공유하기',es:'Compartir esta app',pt:'Compartilhar este app',fr:'Partager cette app',de:'Diese App teilen',it:'Condividi questa app',ru:'Поделиться приложением',tr:'Bu uygulamayı paylaş',ar:'شارك هذا التطبيق',hi:'यह ऐप शेयर करें',bn:'এই অ্যাপটি শেয়ার করুন',id:'Bagikan aplikasi ini',vi:'Chia sẻ ứng dụng này',th:'แชร์แอปนี้',da:'Del denne app',fi:'Jaa tämä sovellus',nl:'Deel deze app',no:'Del denne appen',nb:'Del denne appen',pl:'Udostępnij tę aplikację',sv:'Dela den här appen',ms:'Kongsi aplikasi ini',tl:'Ibahagi ang app na ito',fil:'Ibahagi ang app na ito'};
+  const syncLabel = () => {
+    const lang = (document.documentElement.lang || 'en').trim();
+    b.textContent = L[lang] || L[lang.split('-')[0]] || L.en;
+  };
+  syncLabel();
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncLabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
